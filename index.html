@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro | The Ultimate Edition</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">FIT<span>TRACK</span></div>
+        <div class="nav-links">
+            <button id="theme-toggle" class="theme-btn">🌓</button>
+            <button onclick="showPage('home')" class="nav-btn">📊 Dashboard</button>
+            <button onclick="showPage('calc')" class="nav-btn">🔥 calories</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="home" class="page active">
+            <div class="dashboard-grid">
+                
+                <div class="card stat-card">
+                    <h3>🎯 Stats & Goal</h3>
+                    <div id="userStats"><p class="dim-text">Update your profile to see results.</p></div>
+                </div>
+                
+                <div class="card bmi-card">
+                    <h3>⚖️ Analysis</h3>
+                    <div class="bmi-value" id="bmiDisplay">0.0</div>
+                    <div id="bmiStatus" class="status-badge">N/A</div>
+                </div>
+
+                <div class="card macros-card">
+                    <h3>🥩 Daily Macros</h3>
+                    <div class="macros-container">
+                        <div class="macro-box protein">
+                            <span class="macro-label">Protein</span>
+                            <div class="macro-value"><span id="macroProtein">0</span>g</div>
+                            <div class="macro-bar"><div id="barProtein" class="fill"></div></div>
+                        </div>
+                        <div class="macro-box carbs">
+                            <span class="macro-label">Carbs</span>
+                            <div class="macro-value"><span id="macroCarbs">0</span>g</div>
+                            <div class="macro-bar"><div id="barCarbs" class="fill"></div></div>
+                        </div>
+                        <div class="macro-box fats">
+                            <span class="macro-label">Fats</span>
+                            <div class="macro-value"><span id="macroFats">0</span>g</div>
+                            <div class="macro-bar"><div id="barFats" class="fill"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card water-card">
+                    <h3>💧 Water Tracker</h3>
+                    <div class="water-info"><span id="waterCount">0</span> / <span id="waterGoal">0</span> <small>L</small></div>
+                    <div class="progress-bar"><div id="waterProgress" class="progress-fill"></div></div>
+                    <button class="add-water-btn" onclick="addWater()">+ Add 250ml</button>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="chart-header">
+                        <h3>📈 Weight Journey</h3>
+                        <button class="reset-btn" onclick="resetHistory()">Reset Data</button>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calc" class="page">
+            <div class="card form-card">
+                <h2>Profile Settings</h2>
+                <div class="input-row">
+                    <div class="input-group"><label>Weight (kg)</label><input type="number" id="weight" placeholder="75" autocomplete="off"></div>
+                    <div class="input-group"><label>Height (cm)</label><input type="number" id="height" placeholder="175" autocomplete="off"></div>
+                </div>
+                <div class="input-row">
+                    <div class="input-group"><label>Age</label><input type="number" id="age" placeholder="25" autocomplete="off"></div>
+                    <div class="input-group">
+                        <label>Goal</label>
+                        <select id="goal">
+                            <option value="cut">Cutting (Weight Loss)</option>
+                            <option value="maintain">Maintenance</option>
+                            <option value="bulk">Bulking (Muscle Gain)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Activity Level</label>
+                    <select id="activity">
+                        <option value="1.2">Sedentary (Office job)</option>
+                        <option value="1.55">Moderate (Exercise 3-5 days)</option>
+                        <option value="1.725">Active (Exercise 6-7 days)</option>
+                    </select>
+                </div>
+                <button class="main-btn" onclick="calculateAndSave()">Save & Update Dashboard</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
